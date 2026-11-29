@@ -28,7 +28,12 @@ import projet.saik.repository.UserRepository;
 
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:saik-auth-test;DB_CLOSE_DELAY=-1",
-        "spring.jpa.hibernate.ddl-auto=create-drop"
+        "spring.jpa.hibernate.ddl-auto=create-drop",
+        // Les variables d'environnement SAIK_* de la machine ne doivent pas changer le résultat des tests.
+        "saik.iris-demo-password=",
+        "saik.admin.email=",
+        "saik.admin.password=",
+        "saik.legacy-demo-password="
 })
 @AutoConfigureMockMvc
 // Vérifie les parcours de connexion, d’inscription, de sécurité web et d’API.
@@ -130,7 +135,7 @@ class AuthenticationTests {
                 .andExpect(view().name("dashboard"));
         mvc.perform(get("/securite").session(session)).andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("data-selected-trip")))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("Les numéros de secours varient selon le pays")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Numéros d’urgence prioritaires")))
                 .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("tel:119"))));
         mvc.perform(get("/h2-console/").session(session)).andExpect(status().isForbidden());
         mvc.perform(post("/api/trips").session(session).contentType(MediaType.APPLICATION_JSON)

@@ -35,7 +35,12 @@ import projet.saik.web.TravelDataDtos.TripRequest;
         // Utilise une base mémoire isolée pour que le test ne touche pas aux données locales.
         "spring.datasource.url=jdbc:h2:mem:saik-api-test;DB_CLOSE_DELAY=-1",
         // Crée puis supprime les tables de test automatiquement.
-        "spring.jpa.hibernate.ddl-auto=create-drop"
+        "spring.jpa.hibernate.ddl-auto=create-drop",
+        // Les variables d'environnement SAIK_* de la machine ne doivent pas changer le résultat des tests.
+        "saik.iris-demo-password=",
+        "saik.admin.email=",
+        "saik.admin.password=",
+        "saik.legacy-demo-password="
 })
 @Transactional
 // Vérifie le comportement du service avec une vraie base de données de test.

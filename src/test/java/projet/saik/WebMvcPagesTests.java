@@ -27,7 +27,12 @@ import projet.saik.repository.UserRepository;
 
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:saik-web-mvc-test;DB_CLOSE_DELAY=-1",
-        "spring.jpa.hibernate.ddl-auto=create-drop"
+        "spring.jpa.hibernate.ddl-auto=create-drop",
+        // Les variables d'environnement SAIK_* de la machine ne doivent pas changer le résultat des tests.
+        "saik.iris-demo-password=",
+        "saik.admin.email=",
+        "saik.admin.password=",
+        "saik.legacy-demo-password="
 })
 @AutoConfigureMockMvc
 // Vérifie le MVC des pages : chaque contrôleur transmet ses données au modèle,

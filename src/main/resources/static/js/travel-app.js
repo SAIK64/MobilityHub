@@ -22,6 +22,12 @@ function initializeUnwiredButtons() {
   });
 }
 
+// Si le navigateur restaure la page depuis son cache (bouton « précédent »), on la recharge pour
+// ne jamais afficher les données d'un autre compte ou d'une session terminée.
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) window.location.reload();
+});
+
 // Attend que le HTML soit prêt avant d’attacher les comportements d’interface.
 document.addEventListener('DOMContentLoaded', () => {
   const sidebar = document.querySelector('.app-sidebar-details');
