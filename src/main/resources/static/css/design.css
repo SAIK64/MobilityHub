@@ -14,6 +14,13 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
+#new-ticket-form.was-validated :is(input:not([type="radio"]):not([type="file"]), select, textarea):invalid {
+  border-color: var(--color-error) !important;
+  box-shadow: 0 0 0 1px var(--color-error);
+}
+#view-mes-billets [data-transport-type][hidden] {
+  display: none !important;
+}
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
   outline: 3px solid #6d9159;
   outline-offset: 2px;

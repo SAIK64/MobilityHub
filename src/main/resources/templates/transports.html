@@ -35,7 +35,7 @@
           </div>
           <!-- Key Metrics Row / Tonal Summary Cards -->
           <!-- Interactive Tabs Segmented Control -->
-          <div class="flex items-center justify-between border-b border-transparent mb-space-lg">
+          <div class="flex flex-col items-start gap-space-sm border-b border-transparent mb-space-lg sm:flex-row sm:items-center sm:justify-between">
             <div class="transport-tabs flex gap-space-xs bg-surface-container p-1 rounded-xl">
               <button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg font-label-lg text-label-lg transition-all bg-primary-container text-on-primary-container shadow-sm font-semibold" id="tab-btn-mes-billets" onclick="switchMainTab('mes-billets')">
                 <span class="material-symbols-outlined text-[18px]">
@@ -55,20 +55,20 @@
               </button>
             </div>
             <!-- Secondary Filter Pills (Visible in 'Mes billets') -->
-            <div class="hidden sm:flex items-center gap-space-xs" id="billets-filters">
+            <div class="flex flex-wrap items-center gap-space-xs" id="billets-filters">
               <span class="font-label-md text-label-md text-on-surface-variant mr-1">
                 Filtrer par :
               </span>
-              <button class="px-3 py-1 rounded-full text-label-md font-label-md bg-primary-container text-on-primary-container">
+              <button type="button" aria-pressed="true" class="px-3 py-1 rounded-full text-label-md font-label-md bg-primary-container text-on-primary-container">
                 Tous
               </button>
-              <button class="px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface">
+              <button type="button" aria-pressed="false" class="px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface">
                 Vols
               </button>
-              <button class="px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface">
+              <button type="button" aria-pressed="false" class="px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface">
                 Trains
               </button>
-              <button class="px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface">
+              <button type="button" aria-pressed="false" class="px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface">
                 Taxis &amp; Navettes
               </button>
             </div>
