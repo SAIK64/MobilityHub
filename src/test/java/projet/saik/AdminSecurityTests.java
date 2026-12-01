@@ -30,6 +30,11 @@ import projet.saik.service.AccountService;
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:saik-admin-test;DB_CLOSE_DELAY=-1",
         "spring.jpa.hibernate.ddl-auto=create-drop",
+        // Les variables d'environnement SAIK_* de la machine ne doivent pas changer le résultat des tests.
+        "saik.iris-demo-password=",
+        "saik.admin.email=",
+        "saik.admin.password=",
+        "saik.legacy-demo-password=",
         "saik.security.max-login-attempts=3"
 })
 @AutoConfigureMockMvc
