@@ -80,6 +80,14 @@ public final class EmergencyService {
         add(data, CountryIso.CU, "106", "106", "106", "106", "Numéro d'urgence général");
         add(data, CountryIso.JM, "119", "119", "119", "119", "Numéro d'urgence général");
         add(data, CountryIso.TT, "999", "999", "811", "999", "Numéro d'urgence général");
+        add(data, CountryIso.BZ, "911", "911", "911", "911", "Numéro d'urgence général");
+        add(data, CountryIso.AF, "119", "119", "119", "119", "Numéro d'urgence général");
+        add(data, CountryIso.PK, "15 / 1122", "15", "1122", "115", "15 : police ; 1122 : ambulance ; 115 : pompiers");
+        add(data, CountryIso.BD, "999", "999", "999", "999", "Numéro d'urgence général");
+        add(data, CountryIso.LK, "119", "119", "119", "119", "Numéro d'urgence général");
+        add(data, CountryIso.NP, "100 / 102", "100", "102", "101", "Police 100 ; ambulance 102 ; pompiers 101");   
+        add(data, CountryIso.BT, "110 / 112", "110", "112", "113", "Police 110 ; ambulance 112 ; pompiers 113");
+        add(data, CountryIso.MN, "102 / 103 / 105", "102", "103", "105", "Police 102 ; ambulance 103 ; pompiers 105");
         DATA = Collections.unmodifiableMap(data);
     }
 

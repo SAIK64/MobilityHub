@@ -13,4 +13,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByEmailIgnoreCase(String email);
     // Vérifie rapidement si une adresse est déjà utilisée.
     boolean existsByEmail(String email);
+    // Vérifie rapidement si une adresse est déjà utilisée, sans distinguer majuscules et minuscules.
+    boolean existsByEmailIgnoreCase(String email);
+    // Vérifie rapidement si un identifiant numérique correspond à un compte existant.  
+    boolean existsById(Long id);
 }

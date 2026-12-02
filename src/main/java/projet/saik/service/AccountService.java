@@ -96,4 +96,8 @@ public class AccountService {
         }
         return users.saveAndFlush(user);
     }
+
+    public boolean existsById(Long id) {
+        return users.existsById(id);
+    }
 }
