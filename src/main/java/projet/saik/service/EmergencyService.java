@@ -1,16 +1,17 @@
-package projet.saik.survival;
+package projet.saik.service;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import projet.saik.model.CountryIso;
+import projet.saik.model.EmergencyInfo;
 
 /**
  * Référentiel local, sans appel réseau. Les valeurs sont des numéros nationaux
  * généraux ; elles doivent être revérifiées auprès des autorités avant le départ.
  */
-public final class EmergencyDirectory {
-    private EmergencyDirectory() {}
+public final class EmergencyService {
+    private EmergencyService() {}
 
     private static final Map<CountryIso, EmergencyInfo> DATA;
     static {

@@ -13,8 +13,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import projet.saik.service.TripService;
 import projet.saik.model.CountryIso;
-import projet.saik.survival.EmergencyDirectory;
-import projet.saik.survival.EmergencyInfo;
+import projet.saik.service.EmergencyService;
+import projet.saik.model.EmergencyInfo;
 import java.util.Map;
 import java.util.LinkedHashMap;
 import projet.saik.web.TravelDataDtos.TripResponse;
@@ -54,7 +54,7 @@ public class LayoutAdvice {
         Map<String, EmergencyInfo> emergencyByIso = new LinkedHashMap<>();
         if (selected != null) {
             selected.countries().forEach(country -> CountryIso.fromCode(country.iso())
-                    .map(EmergencyDirectory::find)
+                    .map(EmergencyService::find)
                     .ifPresent(info -> emergencyByIso.put(country.iso(), info)));
         }
         model.addAttribute("emergencyByIso", emergencyByIso);

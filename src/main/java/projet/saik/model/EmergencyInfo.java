@@ -1,4 +1,4 @@
-package projet.saik.survival;
+package projet.saik.model;
 
 /** Coordonnées téléphoniques d'urgence connues pour une destination. */
 public record EmergencyInfo(
