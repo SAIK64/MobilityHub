@@ -51,11 +51,19 @@ public class UserRestController {
                 user.getEmail()
         );
     }
+
+
     //Update user (firstName, lastName, email, password) via the API REST; requires the ADMIN role.
     @PatchMapping("/update/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     //
     public ResponseEntity<UserResponseDTO> updateUser(@PathVariable Long id, @Valid @RequestBody UserUpdateDTO request) {
+
+        // Update the User if is a User with the given id exists, otherwise return a 404 Not Found response.
+        if (!accountService.existsById(id)) {
+            return ResponseEntity.notFound().build();
+        }
+
         User updatedUser = accountService.updateUser(
             id,
             request.getEmail(),
