@@ -35,6 +35,7 @@ function updateTicketType(form) {
   reference.pattern = isFlight ? '[A-Za-z0-9]{6}' : '.*';
   setLabel('reference', isFlight ? 'Référence de réservation / PNR (6 caractères)' : 'Référence de réservation');
   document.getElementById('arrivalTime').required = isFlight;
+  document.getElementById('arrivalTime').setCustomValidity('');
   setLabel('arrivalTime', 'Date et heure d’arrivée (heure locale)');
   if (!isFlight) {
     const [title, ...labels] = groundLabels[type];
@@ -53,11 +54,16 @@ function updateDurationPreview() {
   const arrivalOffset = value('flight.arrivalUtcOffsetMinutes');
   if (!preview) return;
   if (!departure || !arrival || departureOffset === '' || arrivalOffset === '') {
+    document.getElementById('arrivalTime')?.setCustomValidity('');
     preview.textContent = 'Durée totale : renseignez les horaires et les décalages UTC.';
     return;
   }
   const utcMinutes = (local, offset) => Date.parse(`${local}:00Z`) / 60000 - Number(offset);
   const minutes = utcMinutes(arrival, arrivalOffset) - utcMinutes(departure, departureOffset);
+  const invalidDuration = !Number.isFinite(minutes) || minutes <= 0;
+  document.getElementById('arrivalTime')?.setCustomValidity(
+    invalidDuration ? 'La durée du vol doit être positive ; vérifiez les horaires et les décalages UTC.' : ''
+  );
   preview.textContent = minutes > 0
     ? `Durée totale estimée : ${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`
     : 'Vérifiez les horaires locaux et les décalages UTC.';
@@ -67,6 +73,21 @@ function updateDurationPreview() {
 function initializeTickets() {
   const form = document.getElementById('new-ticket-form');
   if (!form) return;
+  form.addEventListener('invalid', () => form.classList.add('was-validated'), true);
+
+  document.getElementById('flight.departureIata').pattern = '[A-Za-z]{3}';
+  document.getElementById('flight.arrivalIata').pattern = '[A-Za-z]{3}';
+  document.getElementById('flight.eticketNumber').pattern = '\\d{13}';
+  document.getElementById('flight.stopCount').min = '0';
+  document.getElementById('flight.stopCount').max = '20';
+  document.getElementById('flight.stopCount').step = '1';
+  ['flight.departureUtcOffsetMinutes', 'flight.arrivalUtcOffsetMinutes'].forEach((id) => {
+    const offset = document.getElementById(id);
+    offset.min = '-720';
+    offset.max = '840';
+    offset.step = '15';
+  });
+
   form.querySelectorAll('input[name="type"]').forEach((radio) => radio.addEventListener('change', () => updateTicketType(form)));
   updateTicketType(form);
 
@@ -104,10 +125,13 @@ function initializeTransportControls() {
   const container = document.getElementById('view-mes-billets');
   const filters = [...document.querySelectorAll('#billets-filters button')];
   const typesByFilter = {
+    'Tous': null,
     'Vols': ['Avion'],
     'Trains': ['Train'],
     'Taxis & Navettes': ['VTC/Taxi', 'Bus', 'Ferry']
   };
+  const activeClasses = ['bg-primary-container', 'text-on-primary-container'];
+  const inactiveClasses = ['bg-surface-container-high', 'text-on-surface-variant'];
   filters.forEach((button) => {
     button.dataset.appHandled = 'true';
     button.addEventListener('click', () => {
@@ -115,7 +139,12 @@ function initializeTransportControls() {
       container.querySelectorAll('[data-transport-type]').forEach((card) => {
         card.hidden = Boolean(types) && !types.includes(card.dataset.transportType);
       });
-      filters.forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
+      filters.forEach((filter) => {
+        const selected = filter === button;
+        filter.setAttribute('aria-pressed', String(selected));
+        filter.classList.remove(...(selected ? inactiveClasses : activeClasses));
+        filter.classList.add(...(selected ? activeClasses : inactiveClasses));
+      });
     });
   });
 }

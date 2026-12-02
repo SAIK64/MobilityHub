@@ -133,6 +133,7 @@ public class SecurityConfig {
         // Définit l’accès aux pages publiques, à la console H2 et aux routes d’administration.
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/", "/accueil", "/login", "/register", "/error", "/js/**", "/css/**", "/images/**").permitAll()
+                //activation H2
                 .requestMatchers("/h2-console/**").denyAll()
                 .requestMatchers("/api/admin/**", "/api/v1/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
@@ -145,6 +146,9 @@ public class SecurityConfig {
                         .defaultAuthenticationEntryPointFor(
                                 new org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint("/login"),
                                 request -> !path(request).startsWith("/api/")));
+                // activation H2
+                /*.csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"))
+                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()));*/
         return http.build();
     }
 
